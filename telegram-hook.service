@@ -1,0 +1,14 @@
+[Unit]
+Description=Telegram Hook for Codex and Claude Code
+After=network.target
+
+[Service]
+WorkingDirectory=%h/telegram-hook
+ExecStart=/usr/bin/python3 %h/telegram-hook/telegram_hook.py serve
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+UMask=0077
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
